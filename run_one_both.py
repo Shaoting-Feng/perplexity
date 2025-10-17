@@ -61,13 +61,16 @@ def compute_ppl_from_context_logits(
     context_logits: torch.Tensor,  # [L-1, V]
     input_ids: torch.Tensor,       # [1, L]
 ) -> Dict[str, Any]:
+    
+    # print(f"[run script] context_logits: {context_logits}, shape: {context_logits.shape}")
+    # print(f"[run script] input_ids: {input_ids}, shape: {input_ids.shape}")
+
     """
     Compute PPL metrics from context logits (predicting tokens 2..L).
     """
     # Align shapes to next-token prediction
-    # logits for positions 0..L-2 (already context_logits) predict labels 1..L-1
-    shift_logits = context_logits.unsqueeze(0).to(torch.float32)  # [1, L-1, V]
-    shift_labels = input_ids[:, 1:].contiguous()                  # [1, L-1]
+    shift_logits = context_logits.unsqueeze(0).to(torch.float32)
+    shift_labels = input_ids[:, 2:].contiguous()
     vocab = shift_logits.size(-1)
 
     ce = F.cross_entropy(
@@ -130,34 +133,16 @@ def main():
     tok = pipe.tokenizer  # use same tokenizer as the pipeline
 
     for row_idx, raw_context in iter_contexts_from_csv(args.input_csv, args.num_entries):
-        raw_context = "Hi " * 2000
-
         # Build the exact context string expected by your pipeline (BOS-only)
         context_text = add_bos_only(tok, raw_context)
 
-        # Tokenize here to know L for reporting and alignment
-        input_ids = tok.encode(context_text, return_tensors="pt", add_special_tokens=False)
-
-        if args.max_context_length is not None and input_ids.shape[1] > args.max_context_length:
-            input_ids = input_ids[:, : args.max_context_length]
-            # Also truncate the text-based call so the pipeline sees the same content:
-            # Re-decode to text to keep exact match (optional but safest)
-            context_text = tok.decode(input_ids[0], skip_special_tokens=False)
-
-        seq_len = input_ids.shape[1]
+        # seq_len = input_ids.shape[1]
         print("\n" + "=" * 80)
-        print(f"Row #{row_idx} | Tokenized length: {seq_len}")
+        print(f"Row #{row_idx}")
 
         # ---------- UNCOMPRESSED (no press) ----------
         out_u = pipe(context_text, press=None)
-        ctx_logits_u = out_u.get("context_logits", None)
-        if ctx_logits_u is None:
-            raise RuntimeError("Pipeline did not return 'context_logits' for uncompressed run.")
-        # Ensure tensor type
-        if not isinstance(ctx_logits_u, torch.Tensor):
-            ctx_logits_u = torch.tensor(ctx_logits_u)
-        metrics_uncomp = compute_ppl_from_context_logits(ctx_logits_u, input_ids)
-        print_report("UNCOMPRESSED (baseline)", metrics_uncomp, seq_len)
+        print(f"Uncompressed answer: {out_u.get('answer', '')}\n")
 
         # ---------- COMPRESSED (fresh DuoAttentionPress) ----------
         press = DuoAttentionPress(
@@ -165,11 +150,17 @@ def main():
             csv_file=args.rate_csv,
         )
         out_c = pipe(context_text, press=press)
-        ctx_logits_c = out_c.get("context_logits", None)
-        if ctx_logits_c is None:
-            raise RuntimeError("Pipeline did not return 'context_logits' for compressed run.")
+        print(f"Compressed answer: {out_c.get('answer', '')}\n")
+        input_ids = out_c.get("context_ids", None)
+        seq_len = input_ids.shape[1]
+        ctx_logits_u = out_c.get("context_logits", None)
+        ctx_logits_c = out_c.get("compressed_context_logits", None)
+        if not isinstance(ctx_logits_u, torch.Tensor):
+            ctx_logits_u = torch.tensor(ctx_logits_u)
         if not isinstance(ctx_logits_c, torch.Tensor):
             ctx_logits_c = torch.tensor(ctx_logits_c)
+        metrics_uncomp = compute_ppl_from_context_logits(ctx_logits_u, input_ids)
+        print_report("UNCOMPRESSED (baseline)", metrics_uncomp, seq_len)
         metrics_comp = compute_ppl_from_context_logits(ctx_logits_c, input_ids)
         print_report("COMPRESSED (DuoAttentionPress prefill)", metrics_comp, seq_len)
 
