@@ -1,0 +1,201 @@
+row_idx,sequence_length,avg_ppl_uncompressed,avg_ppl_compressed,uncompressed_answer,compressed_answer
+0,11302,8.105363,31.502767,Gates v. Collier was brought first.,Gates v. Collier was first.
+1,16227,7.502667,33.805997,Charles L. Clifford,"David Niven co-starred with Gary Cooper in ""The Real McCovy"" based on a novel by James M. Cain."
+2,16269,6.233161,23.978878,"Lowell, Michigan.","Lowell, Michigan."
+3,16297,7.895308,30.597031,"Jupiter, Saturn, and Mars.",The Sun
+4,14462,6.120629,33.583816,"on the film ""Chloe"".",On stage with The Sweet Hereafter.
+5,14561,7.183421,27.215327,Conservative Member of Parliament.,Conservative Member of Parliament.
+6,15775,6.055162,18.304871,"Mayiladuthurai District, Tranquebar Taluk.","Mayiladuthurai District, Tranquebar."
+7,2207,6.835169,5.506796,Pleiospilos is a flowering plant.,Pleiospilos is a flowering plant.
+8,12092,5.876501,18.270727,2013,2013
+9,8693,5.932369,17.833092,The Rebirth,The Rebirth
+10,16204,6.651335,26.546850,"October 13, 1980","October 13, 1980"
+11,15832,7.415271,30.260391,Cartoon Network's late night block Adult Swim.,Cartoon Network's late night block Adult Swim.
+12,15424,8.566587,33.879043,"Mary Astor starred in Hush...Hush, Sweet Charlotte.","Mary Astor in Hush...Hush, Sweet Charlotte."
+13,10247,6.458030,22.601305,number five,Number seventy.
+14,16166,8.425480,28.514639,The forests of Macclesfield and Wirral.,The sambar deer species.
+15,12192,6.639440,22.407634,2000 Summer Olympics.,2000 Summer Olympics
+16,6141,5.564208,13.569755,Claudio Javier López.,Claudio Javier López
+17,16239,7.326236,38.341314,Ronald Reagan.,Ronald Reagan
+18,13951,7.085415,26.650199,"Rihanna's ""We Found Love"".","Rihanna's ""We Found Love"""
+19,15401,7.188916,32.780500,George Harrison and the Traveling Wilburys.,George Harrison
+20,10987,8.579770,27.915834,Cartoon Cartoon Fridays.,Cartoon Cartoon Fridays
+21,15081,5.387203,20.500928,Greater Western Sydney.,Greater Western Sydney.
+22,5094,6.497675,9.953913,Fire Island and Jones Beach Island.,Jones Beach Island.
+23,11330,9.268083,36.072541,PewDiePie appears.,PewDiePie plays himself.
+24,14167,8.865390,39.373175,It's Always Sunny in Philadelphia.,The Young and the Restless.
+25,9211,6.278989,19.004906,Blue Valley Northwest High School,Number 1 in the nation.
+26,16253,7.478618,20.117609,Ribosomes.,A ribosome.
+27,9659,7.160536,17.724727,Dracula has more species.,Dracula has more species.
+28,3063,3.861312,3.508693,Band-e Amir National Park.,Bamyan Province's Band-e Amir lakes.
+29,16154,6.206836,26.032947,University of Southern California,University of Southern California
+30,16297,6.807018,29.046560,"12,817.",Over 7 million citizens.
+31,14362,7.389956,23.719233,A123 Systems,Wanxiang America
+32,14167,5.825348,17.745848,Traverse City has a population.,Traverse City has a population.
+33,15812,5.972621,18.246427,Taoiseach,Taoiseach
+34,13786,4.697219,15.673247,"None of the passages mention Vegepet being based in a city in Lincoln County, Montana.","There is no information about Vegepet being based in Lincoln County, Montana."
+35,16351,6.090802,17.346011,Mika Häkkinen.,Mika Häkkinen
+36,15489,6.371466,31.583176,Constantine (2005),The Hunger Games: Mockingjay – Part 1
+37,13358,7.098779,28.625765,Darci Kistler,Darci Kistler
+38,15989,7.579017,29.626352,Xcel Energy.,Xcel Energy
+39,15593,9.044428,32.244006,Around the World in 80 Days.,Around the World in 80 Days.
+40,16203,3.434892,7.352086,The Nobel Prize in Physics.,Nobel Prize in Physics
+41,16155,7.915136,41.290366,Stop motion animated television specials.,Stop motion animated television specials.
+42,11980,6.389953,22.308778,Eileen Atkins,Frances de la Tour
+43,16191,12.122536,33.200364,Iran.,Iran
+44,16258,8.789973,36.187306,Hakim Jamal,Maulana Karenga
+45,13728,9.211507,38.604706,Keith Morris is known for playing in punk bands.,Keith Morris is known.
+46,11319,5.107491,16.538709,YIVO Institute for Jewish Research,YIVO
+47,9961,9.560394,32.057899,"January 18, 1813","January 18, 1813"
+48,9956,6.915536,23.640892,Himalchuli is higher.,Himalchuli is higher.
+49,14974,8.356080,32.687978,1867 after Charles François Lhomond.,In 1867 after the priest Lhomond.
+50,5000,6.506529,10.628861,Pope John X.,"Marozia, the mother of Alberic II."
+51,15655,5.997186,23.377453,Manchester United F.C.,Manchester United F.C.
+52,14616,9.030757,32.854361,"Yes, both are American authors.","Yes, both are American authors."
+53,8069,3.897839,7.813378,Averill Park.,"Averill Park, New York."
+54,8756,5.432087,16.778090,IndyCar Series,IndyCar Series
+55,13405,8.719371,27.751513,"Yes, both are carbonated beverages.","Yes, both are carbonated drinks."
+56,14196,4.563403,15.884740,Mississippi State University.,Mississippi State University.
+57,16298,4.444698,20.503382,Floyd Casey Stadium in Waco.,Baylor at Floyd Casey Stadium.
+58,15362,7.663514,30.718322,May and June 2010,2010
+59,11737,8.283726,35.063798,Elephants are depicted in temples.,Elephants are depicted in temples.
+60,16332,6.015574,26.105138,British author.,British author E. L. James.
+61,5086,10.226093,13.758422,"Yes, both mines were in Canada.","Yes, both mines were in Canada."
+62,15086,6.440961,25.725164,"November 23, 2002.","November 23, 2002."
+63,13337,5.620204,22.785267,There is no information about an American actress starring in Tainted.,Laura Dern
+64,16266,7.924303,40.882971,"Cat Stevens, a British composer.","Yusuf Islam, a British composer."
+65,14944,5.525568,25.183713,Vernon L. Smith,Vernon L. Smith
+66,13039,6.937491,30.065505,Deftones.,Deftones.
+67,11867,4.811437,13.242214,There is no information about the population of the town where The Stelljes House is located in the provided passages.,"Ancón, Panama had a population of 29,761."
+68,12667,9.173922,24.632231,India.,India
+69,16352,7.233264,29.027204,"Yes, both are well-known musicians.","Yes, both are rock musicians."
+70,13486,7.876064,29.950054,"May 5, 1939",22 September 1863
+71,15440,9.079204,42.325882,Philip K. Dick.,Philip K. Dick
+72,8881,6.891626,15.188428,"The nursery rhyme ""What Are Little Boys Made Of?""","The nursery rhyme ""What Are Little Boys Made Of?"""
+73,12115,7.707790,29.880827,Capital Cities is in the pop genre.,Capital Cities is in pop genre.
+74,11272,7.427878,23.462874,Morgan Llywelyn was born first.,Morgan Llywelyn was born first.
+75,5619,6.769061,12.191295,Jack Young scored 14 points.,14 points.
+76,14350,5.567980,24.585176,Big 12 Conference,Big 12 Conference
+77,15384,7.067051,25.251562,"Brittany, Cornwall, Ireland, Isle of Man, Scotland, Wales.","Brittany, Cornwall, Ireland, Scotland, Wales, Isle of Man."
+78,5268,11.479474,20.167789,American BNC connector.,BNC connector is often used.
+79,8777,7.840728,32.915430,Wicked Twister is farther north.,Wicked Twister is farther north.
+80,9668,8.034128,24.599295,Lev Yilmaz was known for animation.,Lev Kuleshov was known for animation.
+81,16056,9.235314,29.276734,Man Haron Monis.,Man Haron Monis.
+82,14578,10.587398,43.042396,Hawaii.,Hawaii
+83,8646,6.676794,17.884629,100 m sprint for men.,100-metre sprint.
+84,16246,4.994747,19.087378,Due to complications with Alzheimer's disease.,Due to complications with Alzheimer's disease.
+85,5739,5.316584,9.606612,"Yes, both are flowering plant genera.","Yes, both are flowering plant genera."
+86,15974,9.082341,32.749776,Leucippus and Democritus.,Leucippus and Democritus.
+87,15744,5.814349,21.672007,"Hollywood, Florida.",Homestead
+88,15038,6.622838,21.885065,Residential skyscrapers.,Office buildings in Midtown Manhattan.
+89,10400,9.954533,29.825552,"Walter Dornberger, born in 1895.",1937
+90,11176,5.332763,16.460992,The team for which Justin Bannan played college football is currently a member of the Pac-12 Conference.,Big Ten Conference
+91,16220,8.943379,29.468777,7.00pm.,Monday evenings at 8:30 pm.
+92,16281,7.436940,30.749141,"No, Werther is an opera, The Odyssey is not.","No, Werther is an opera, The Odyssey is not."
+93,16329,10.078929,36.602358,Poetry and writing.,Novelist.
+94,10894,7.193801,24.741967,"No, they are not based in Massachusetts.","No, they are not based in Massachusetts."
+95,15906,8.325775,34.049362,"43,000 demonstrators.",The Bonus Army protest.
+96,16224,6.798255,28.320096,"Chicago, Illinois.","Chicago, Illinois."
+97,12701,7.972906,23.145114,1891,1909
+98,9531,8.873950,30.940919,Bill McCutcheon is owner.,Bill McCutcheon is the owner.
+99,16342,6.468307,19.819389,Field Marshal Lord Gort.,General Sir Richard O'Connor
+100,15426,5.800097,29.812727,Polk County.,Polk County
+101,14441,9.460086,36.792130,James II of England.,James II of England
+102,11721,5.746220,22.935527,Pinball Wizard,Pinball Wizard
+103,8859,7.646747,22.707753,Blood on the Dance Floor.,Blood on the Dance Floor in 2006.
+104,16054,8.650809,28.425807,Afro-Cuban religion of Santería.,Afro-Caribbean religion of Santería
+105,15464,10.684572,30.665285,American,American writers and thinkers.
+106,16147,8.792652,32.410980,Michael Swango,Michael Joseph Swango
+107,15546,7.264781,26.039074,John le Carré was born first.,Juan Rulfo was born first.
+108,16335,6.719827,26.525940,Merck & Co.,Merck & Co.
+109,11359,8.041508,29.743739,26 September 1961,26 September 1961
+110,15915,6.197490,26.789222,U.S. Representative for Montana's at-large congressional district.,U.S. Representative from Montana
+111,16284,7.866044,32.194413,Alice's Adventures in Wonderland.,Alice's Adventures in Wonderland
+112,15445,8.660835,28.074274,"Vienna, Austria.","Perth, Scotland"
+113,14280,10.194228,33.410067,"Yes, both are types of games.","Yes, they are both types of games."
+114,4422,5.292614,4.844751,Albert Park.,South Melbourne.
+115,11803,7.446855,31.620094,American filmmakers and producers.,Actors and comedians.
+116,13175,3.974531,8.726392,Jeffersontown is a home rule-class city.,Jeffersontown
+117,16249,4.766085,41.327615,"John Musker, Ron Clements, Dave Michener, and Burny Mattinson.","John Musker, Ron Clements."
+118,12135,7.513140,25.821546,"WAMC, the Albany affiliate.",WAMC Northeast Public Radio
+119,16105,6.531346,21.435460,Bassendean.,Swan Districts Football Club.
+120,3454,7.888988,5.970437,diving ducks.,ducks
+121,7147,6.117317,14.340283,Cryptocoryne is an aquatic plant.,Mimosa is a shrub.
+122,14076,11.620544,38.278811,Paranormal and mysterious disappearances.,Paranormal and cryptozoological phenomena.
+123,14618,8.919601,23.424045,Coca-Cola FEMSA.,Coca-Cola FEMSA
+124,15423,7.578330,29.488302,Ellie Kemper stars in Unbreakable Kimmy Schmidt.,Ellie Kemper stars.
+125,11701,8.780535,22.278635,"Yes, both are traditional board games.","Yes, both are board games."
+126,4941,7.619678,10.504253,"Umina Beach, New South Wales.",Umina Beach
+127,7772,6.786476,14.490149,"Ortigas Center, Mandaluyong.","Ortigas Center, Mandaluyong"
+128,16273,7.691953,25.122969,Arizona State University.,Arizona State University.
+129,1756,7.394987,5.343772,"Suining had a population of 658,798.","Suining had a population of 658,798."
+130,13442,8.223180,31.978310,Neither Yameen nor Activision is associated with lotion play.,Video game development.
+131,11593,7.265134,31.069655,"No, they are not American.","No, they are not American."
+132,14011,4.619437,15.025815,French mathematician and physicist.,French mathematician and physicist.
+133,8741,7.014554,23.794094,Elvis' Christmas Album,Elvis' Christmas Album
+134,15978,7.770724,34.201132,Operation Iceberg,Operation Hastings
+135,11703,8.678083,24.743282,Logar Province.,Logar Province.
+136,6345,6.692268,14.153753,Allan McNish is a co-commentator.,Allan McNish is a co-commentator.
+137,16299,8.239062,38.033988,"Socrates, Plato.","Socrates, as interpreted by Plato."
+138,16338,8.527874,30.084162,Northern Ireland.,Northern Ireland.
+139,16342,7.582698,34.998101,Joe Gooch was born later.,Jerry Garcia was born earlier.
+140,13286,5.974207,18.649074,Both are renowned poets.,Both wrote poetry about war.
+141,15958,11.750654,33.821597,Franco Dragone's O.,Franco Dragone
+142,16289,6.465283,29.943300,Purdue University in West Lafayette.,East Carolina University
+143,15168,7.390096,36.749857,John Locke,John Locke
+144,16219,9.440727,28.243672,35 people.,Thirty-five people.
+145,16172,8.998584,36.130210,Jane Eyre,L. Frank Baum
+146,15637,7.562331,21.747784,"No, they are not universally recognized.","No, they are not universally recognized."
+147,13330,8.515466,33.694663,2014,2011
+148,11179,6.298737,19.274517,The Italian city of Cortina d'Ampezzo.,"Cortina d'Ampezzo, northern Italy"
+149,15872,5.648995,23.541916,Leeds United F.C. was formed in 1919.,Leeds United was formed in 1919.
+150,14386,6.629673,25.602691,French forces on 25 July 1920.,King Faisal surrendered to France.
+151,16090,8.347830,29.810808,The University of Vienna.,University of Mannheim
+152,16124,5.489894,27.907596,Brian Stokes Mitchell.,Brian Stokes Mitchell
+153,12246,5.989165,20.900877,Netflix.,Netflix
+154,6144,9.004707,21.113259,Clans was designed by Leo Colovini.,"No, only Clans was created by Leo Colovini."
+155,5866,6.928925,16.293484,"Louisville, Kentucky.","Louisville, Kentucky."
+156,16137,11.343286,37.139692,Sonic Mania,Sonic Mania
+157,16317,7.787889,28.108840,Mark Donohue.,Mark Donohue.
+158,10861,6.785378,34.075788,Acting led him to Los Angeles.,Film scoring and acting career.
+159,8962,8.101974,22.165710,Veyil (2006),Veyil (2006)
+160,10837,6.132023,20.911688,The Kentucky Derby.,The Kentucky Derby.
+161,10922,7.655913,25.992003,Neighbours.,Neighbours
+162,10836,7.760411,29.306603,Bill Miner.,Notorious Bill Miner.
+163,15765,5.113894,20.542570,Chippewa County.,Chippewa County.
+164,15571,5.651835,21.946869,"3,677 seated","The Androscoggin Bank Colisée can seat 3,000 people."
+165,3453,9.109966,5.547829,The Atlantic Ocean.,The Atlantic Ocean.
+166,16074,6.891730,24.903124,Film director.,Film director.
+167,4195,4.746372,5.357631,Start.,Start from Kristiansand.
+168,16308,6.288941,23.609997,Green and yellow.,Green and yellow.
+169,14359,6.614603,30.960061,A married World War II nurse.,A former World War II nurse.
+170,15353,7.665764,39.100204,The Royal Ballet.,The Royal Ballet
+171,16117,7.526137,34.105674,The City of Peace.,The City of Peace.
+172,14186,7.941177,36.496283,Martin Scorsese's film The Wolf of Wall Street.,The Wolf of Wall Street.
+173,16300,7.662310,31.714039,Michael Tippett.,Michael Tippett wrote his music most recently.
+174,14048,8.469755,28.925200,Babylon's Ishtar Gate.,"Babylon, the ancient city."
+175,6449,7.258357,19.500561,"Marijus Adomaitis, aka Ten Walls.","Marijus Adomaitis, aka Ten Walls."
+176,16272,6.016919,27.550731,Maze Runner film series.,How to Train Your Dragon: The Hidden World
+177,13244,6.224964,27.988836,1978,Steve Moore was born in 1979.
+178,7923,8.137424,26.527579,Tim Storms holds the record.,The contralto voice type.
+179,16184,8.069097,27.086076,English authors and writers.,Pioneers of sexology and literature.
+180,16056,8.554216,25.012927,Nanyue.,Nanyue
+181,6918,8.383692,17.688733,Baron of Holberg,Ole Bull
+182,11661,5.439421,17.311191,University of Mississippi.,Arizona State University.
+183,12020,8.143969,21.369441,"Yes, they are both dog breeds.","Yes, they are both dog breeds."
+184,12100,6.272098,20.867073,Switchfoot is still together.,Matthew Good Band is not.
+185,15356,7.672481,23.694301,"No, Gerald R. Ford International Airport is in Michigan.","No, Gerald R. Ford is in Michigan."
+186,15206,7.741401,32.215459,Jake Kasdan won more awards.,Jake Kasdan won more awards.
+187,7575,7.614850,21.652154,The South Branch of the Nashua River.,"The Atherton Bridge spans 1,000 feet."
+188,9351,6.809482,23.306064,Maine politician and former commissioner.,Sawin Millett is a local politician.
+189,15434,7.077578,27.959183,Let's Dance for Comic Relief.,Antony Cotton won Strictly.
+190,14591,8.298176,26.449931,The River Thames.,The River Thames.
+191,5302,8.559465,14.155751,Allure is a beauty magazine.,Allure is a beauty magazine.
+192,10801,7.936867,27.491336,Jaleel White.,Jaleel White played Steve Urkel.
+193,7124,7.327494,22.523875,Lake Wallace in Victoria.,Lake Wallace in Victoria.
+194,16348,6.955135,28.001017,Over 100 million records.,Over 140 million records.
+195,10376,8.858639,31.713903,Diane Morgan and Joe Wilkinson's sketch comedy duo.,The Mighty Boosh
+196,14120,6.208845,19.259712,Office Depot Center in 1998.,1998
+197,4123,5.872477,5.911702,William Shakespeare.,William Shakespeare
+198,16350,9.496417,39.117090,Jerry Bingham.,Jerry Bingham.
+199,6291,5.575974,9.109421,"No, they are not located in Guangdong Province.","No, they are not located."

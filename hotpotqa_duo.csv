@@ -1,0 +1,22 @@
+row_idx,sequence_length,avg_ppl_uncompressed,avg_ppl_compressed,uncompressed_answer,compressed_answer
+0,11302,8.105363,7.114102,Gates v. Collier was brought first.,Gates v. Collier was brought first.
+1,16227,7.502667,12.622380,Charles L. Clifford,Charles L. Clifford
+2,16269,6.233161,10.429687,"Lowell, Michigan.","Lowell, Michigan."
+3,16297,7.895308,11.345031,"Jupiter, Saturn, and Mars.",Jupiter and the Sun.
+4,14462,6.120629,8.312577,"on the film ""Chloe"".","on film, specifically Chloe."
+5,14561,7.183421,6.404380,Conservative Member of Parliament.,Conservative Member of Parliament.
+6,15775,6.055162,6.470915,"Mayiladuthurai District, Tranquebar Taluk.","Mayiladuthurai District, Tranquebar (Tharangambadi) Taluk."
+7,2207,6.835169,2.462719,Pleiospilos is a flowering plant.,Pleiospilos is a flowering plant.
+8,12092,5.876501,4.164133,2013,2013
+9,8693,5.932369,3.577588,The Rebirth,The Rebirth
+10,16204,6.651335,10.463380,"October 13, 1980","October 13, 1980"
+11,15832,7.415271,9.414261,Cartoon Network's late night block Adult Swim.,Cartoon Network's late-night block Adult Swim.
+12,15424,8.566587,11.834012,"Mary Astor starred in Hush...Hush, Sweet Charlotte.",Mary Astor
+13,10247,6.458030,5.487653,number five,number five
+14,16166,8.425480,13.326431,The forests of Macclesfield and Wirral.,"Red, fallow and roe deer."
+15,12192,6.639440,5.276142,2000 Summer Olympics.,2000 Summer Olympics
+16,6141,5.564208,3.183852,Claudio Javier López.,Mario Alberto Kempes.
+17,16239,7.326236,16.981232,Ronald Reagan.,Ronald Reagan
+18,13951,7.085415,8.213083,"Rihanna's ""We Found Love"".","Rihanna's ""We Found Love"""
+19,15401,7.188916,9.589923,George Harrison and the Traveling Wilburys.,George Harrison
+20,10987,8.579770,6.229136,Cartoon Cartoon Fridays.,Cartoon Cartoon Fridays

@@ -15,6 +15,8 @@ Notes:
 - Reads ONLY the `context` column from the CSV.
 - Your modified pipeline.py prepends only BOS and does NOT apply chat templates.
 - We compute PPL from `context_logits` returned by the pipeline.
+
+Plus: writes a summary CSV (--output-csv, default: "output-csv").
 """
 
 from __future__ import annotations
@@ -26,29 +28,36 @@ from typing import Iterable, Tuple, Dict, Any, Optional
 import torch
 import torch.nn.functional as F
 from transformers import pipeline
-from kvpress import DuoAttentionPress
+from kvpress import StreamingLLMPress
 
 # Allow very large fields (long contexts)
 csv.field_size_limit(10**9)
 
 
-def iter_contexts_from_csv(path: str, num_entries: int) -> Iterable[Tuple[int, str]]:
+def iter_contexts_from_csv(path: str, num_entries: Optional[int]) -> Iterable[Tuple[int, str, str]]:
     """
-    Yield up to `num_entries` (row_index_in_file, context_text).
+    Yield up to `num_entries` (row_index_in_file, context_text, question_text).
+    If num_entries is None, iterate all rows.
     Skips rows with missing/empty `context`.
     """
     count = 0
     with open(path, "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
-        if "context" not in reader.fieldnames:
+        if not reader.fieldnames or "context" not in reader.fieldnames:
             raise RuntimeError("Input CSV must contain a 'context' column.")
         for row_idx, row in enumerate(reader):
             ctx = (row.get("context") or "").strip()
+            question = (row.get("input") or "").strip()
+            question = (
+                'Provide the correct answer in no more than five words. '
+                'Do not include any heading or the word "Answer:"—respond with the answer text only. '
+                f"Question: {question}"
+            )
             if not ctx:
                 continue
-            yield row_idx, ctx
+            yield row_idx, ctx, question
             count += 1
-            if count >= num_entries:
+            if num_entries is not None and count >= num_entries:
                 break
 
 
@@ -61,16 +70,11 @@ def compute_ppl_from_context_logits(
     context_logits: torch.Tensor,  # [L-1, V]
     input_ids: torch.Tensor,       # [1, L]
 ) -> Dict[str, Any]:
-    
-    # print(f"[run script] context_logits: {context_logits}, shape: {context_logits.shape}")
-    # print(f"[run script] input_ids: {input_ids}, shape: {input_ids.shape}")
-
     """
     Compute PPL metrics from context logits (predicting tokens 2..L).
     """
-    # Align shapes to next-token prediction
-    shift_logits = context_logits.unsqueeze(0).to(torch.float32)
-    shift_labels = input_ids[:, 2:].contiguous()
+    shift_logits = context_logits.unsqueeze(0).to(torch.float32)  # [1, L-1, V]
+    shift_labels = input_ids[:, 1:].contiguous()                  # [1, L-1]
     vocab = shift_logits.size(-1)
 
     ce = F.cross_entropy(
@@ -114,7 +118,9 @@ def main():
 
     # CSV inputs
     ap.add_argument("--input-csv", type=str, required=True, help="CSV file containing a 'context' column")
-    ap.add_argument("--num-entries", type=int, required=True, help="Number of contexts to evaluate")
+    ap.add_argument("--num-entries", type=int, default=None, help="Number of contexts to evaluate (default: all)")
+    ap.add_argument("--output-csv", type=str, default="output-csv",
+                    help="Path to output CSV file (default: output-csv)")
 
     # Compression
     ap.add_argument("--rate-csv", type=str, required=True, help="CSV for DuoAttentionPress (rates)")
@@ -132,39 +138,73 @@ def main():
 
     tok = pipe.tokenizer  # use same tokenizer as the pipeline
 
-    for row_idx, raw_context in iter_contexts_from_csv(args.input_csv, args.num_entries):
-        # Build the exact context string expected by your pipeline (BOS-only)
-        context_text = add_bos_only(tok, raw_context)
-
-        # seq_len = input_ids.shape[1]
-        print("\n" + "=" * 80)
-        print(f"Row #{row_idx}")
-
-        # ---------- UNCOMPRESSED (no press) ----------
-        out_u = pipe(context_text, press=None)
-        print(f"Uncompressed answer: {out_u.get('answer', '')}\n")
-
-        # ---------- COMPRESSED (fresh DuoAttentionPress) ----------
-        press = DuoAttentionPress(
-            head_compression_ratio=args.compression_rate,
-            csv_file=args.rate_csv,
+    # === open summary CSV for writing results ===
+    with open(args.output_csv, "w", encoding="utf-8", newline="") as csv_out:
+        writer = csv.DictWriter(
+            csv_out,
+            fieldnames=[
+                "row_idx",
+                "sequence_length",
+                "avg_ppl_uncompressed",
+                "avg_ppl_compressed",
+                "uncompressed_answer",
+                "compressed_answer",
+            ],
         )
-        out_c = pipe(context_text, press=press)
-        print(f"Compressed answer: {out_c.get('answer', '')}\n")
-        input_ids = out_c.get("context_ids", None)
-        seq_len = input_ids.shape[1]
-        ctx_logits_u = out_c.get("context_logits", None)
-        ctx_logits_c = out_c.get("compressed_context_logits", None)
-        if not isinstance(ctx_logits_u, torch.Tensor):
-            ctx_logits_u = torch.tensor(ctx_logits_u)
-        if not isinstance(ctx_logits_c, torch.Tensor):
-            ctx_logits_c = torch.tensor(ctx_logits_c)
-        metrics_uncomp = compute_ppl_from_context_logits(ctx_logits_u, input_ids)
-        print_report("UNCOMPRESSED (baseline)", metrics_uncomp, seq_len)
-        metrics_comp = compute_ppl_from_context_logits(ctx_logits_c, input_ids)
-        print_report("COMPRESSED (DuoAttentionPress prefill)", metrics_comp, seq_len)
+        writer.writeheader()
 
-        # No cross-row summary, no answers printed.
+        for row_idx, raw_context, raw_question in iter_contexts_from_csv(args.input_csv, args.num_entries):
+            context_text = raw_context
+
+            print("\n" + "=" * 80)
+            print(f"Row #{row_idx}")
+
+            # ---------- UNCOMPRESSED (no press) ----------
+            out_u = pipe(context_text, press=None, question=raw_question)
+            ans_u = out_u.get("answer", "")
+            print(f"Uncompressed answer: {ans_u}\n")
+
+            # ---------- COMPRESSED (fresh DuoAttentionPress) ----------
+            # press = DuoAttentionPress(
+            #     head_compression_ratio=args.compression_rate,
+            #     csv_file=args.rate_csv,
+            # )
+            press = StreamingLLMPress(compression_ratio=args.compression_rate)
+            out_c = pipe(context_text, press=press, question=raw_question)
+            ans_c = out_c.get("answer", "")
+            print(f"Compressed answer: {ans_c}\n")
+
+            # Use shapes from compressed run for consistency
+            input_ids = out_c.get("context_ids", None)
+            if not isinstance(input_ids, torch.Tensor):
+                input_ids = torch.tensor(input_ids)
+            seq_len = int(input_ids.shape[1])
+
+            # Fetch logits (uncompressed + compressed)
+            ctx_logits_u = out_c.get("context_logits", None)
+            ctx_logits_c = out_c.get("compressed_context_logits", None)
+            if not isinstance(ctx_logits_u, torch.Tensor):
+                ctx_logits_u = torch.tensor(ctx_logits_u)
+            if not isinstance(ctx_logits_c, torch.Tensor):
+                ctx_logits_c = torch.tensor(ctx_logits_c)
+
+            metrics_uncomp = compute_ppl_from_context_logits(ctx_logits_u, input_ids)
+            print_report("UNCOMPRESSED (baseline)", metrics_uncomp, seq_len)
+
+            metrics_comp = compute_ppl_from_context_logits(ctx_logits_c, input_ids)
+            print_report("COMPRESSED (DuoAttentionPress prefill)", metrics_comp, seq_len)
+
+            # === write a single row to output CSV ===
+            writer.writerow(
+                {
+                    "row_idx": row_idx,
+                    "sequence_length": seq_len,
+                    "avg_ppl_uncompressed": f"{metrics_uncomp['avg_ppl']:.6f}",
+                    "avg_ppl_compressed": f"{metrics_comp['avg_ppl']:.6f}",
+                    "uncompressed_answer": ans_u,
+                    "compressed_answer": ans_c,
+                }
+            )
 
 
 if __name__ == "__main__":
